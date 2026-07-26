@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"/Users/avipriyaghosh/Desktop\" && ls -la | cat -A | grep -i transaction)",
+      "Read(//Users/avipriyaghosh/Desktop/**)",
+      "Bash(python3 -c ' *)",
+      "Skill(artifact-design)",
+      "Skill(artifact-design:*)",
+      "Bash(xargs -r kill)",
+      "Bash(sleep 1)",
+      "Bash(export JAVA_HOME=/Users/avipriyaghosh/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home)",
+      "Bash(nohup ./mvnw -q spring-boot:run)",
+      "Bash(echo \"started $!\")"
+    ]
+  }
+}

@@ -1,0 +1,697 @@
+<title>Interview Cram Sheet — Spring Boot Foundations</title>
+<style>
+  :root{
+    --paper:#eef0f4; --paper-2:#e2e6ec; --card:#f7f8fb;
+    --ink:#171b24; --ink-2:#545e6e; --line:#cdd3dd; --line-strong:#aab3c2;
+    --accent:#b56a2c; --accent-ink:#7c4415; --accent-soft:#b56a2c17;
+    --code:#3f6b8a; --code-soft:#3f6b8a12; --code-bg:#1b2330; --code-fg:#dbe4f0;
+    --warn:#9c3548; --warn-soft:#9c354812;
+    --ok:#3f7a5f; --ok-soft:#3f7a5f14;
+    --analogy:#7a5aa8; --analogy-soft:#7a5aa815;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+    --maxw:900px;
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --paper:#0d1117; --paper-2:#131a22; --card:#111820;
+    --ink:#e8ecf2; --ink-2:#97a2b4; --line:#24303d; --line-strong:#334154;
+    --accent:#e08a45; --accent-ink:#f3b482; --accent-soft:#e08a4522;
+    --code:#6fa8cc; --code-soft:#6fa8cc1c; --code-bg:#0a0f16; --code-fg:#d7e6f2;
+    --warn:#d9667d; --warn-soft:#d9667d1e;
+    --ok:#6fbf9a; --ok-soft:#6fbf9a1c;
+    --analogy:#b39ddb; --analogy-soft:#b39ddb1c;
+  }}
+  :root[data-theme="dark"]{
+    --paper:#0d1117; --paper-2:#131a22; --card:#111820;
+    --ink:#e8ecf2; --ink-2:#97a2b4; --line:#24303d; --line-strong:#334154;
+    --accent:#e08a45; --accent-ink:#f3b482; --accent-soft:#e08a4522;
+    --code:#6fa8cc; --code-soft:#6fa8cc1c; --code-bg:#0a0f16; --code-fg:#d7e6f2;
+    --warn:#d9667d; --warn-soft:#d9667d1e;
+    --ok:#6fbf9a; --ok-soft:#6fbf9a1c;
+    --analogy:#b39ddb; --analogy-soft:#b39ddb1c;
+  }
+  :root[data-theme="light"]{
+    --paper:#eef0f4; --paper-2:#e2e6ec; --card:#f7f8fb;
+    --ink:#171b24; --ink-2:#545e6e; --line:#cdd3dd; --line-strong:#aab3c2;
+    --accent:#b56a2c; --accent-ink:#7c4415; --accent-soft:#b56a2c17;
+    --code:#3f6b8a; --code-soft:#3f6b8a12; --code-bg:#1b2330; --code-fg:#dbe4f0;
+    --warn:#9c3548; --warn-soft:#9c354812;
+    --ok:#3f7a5f; --ok-soft:#3f7a5f14;
+    --analogy:#7a5aa8; --analogy-soft:#7a5aa815;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0;background-color:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.62;-webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:34px 34px;background-attachment:local;}
+  body::before{content:"";position:fixed;inset:0;background:var(--paper);opacity:.94;z-index:-1;pointer-events:none;}
+  .page{max-width:var(--maxw);margin:0 auto;padding:clamp(20px,5vw,48px) clamp(16px,4vw,28px) 90px;}
+  code{font-family:var(--mono);}
+
+  header.top{border-bottom:2px solid var(--ink);padding-bottom:20px;margin-bottom:26px;}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:none;}
+  h1{font-family:var(--serif);font-size:clamp(28px,5vw,40px);margin:0 0 8px;letter-spacing:-.01em;text-wrap:balance;font-weight:700;}
+  .subtitle{color:var(--ink-2);font-size:15px;max-width:64ch;margin:0;}
+  .meta-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--ink-2);}
+  .meta-row b{color:var(--ink);font-weight:600;}
+
+  nav.toc{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:40px;}
+  nav.toc a{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);padding:5px 10px;border-radius:5px;background:var(--card);}
+  nav.toc a:hover{border-color:var(--accent);color:var(--accent-ink);}
+
+  h2.section-h{font-family:var(--serif);font-size:clamp(20px,3vw,25px);margin:0 0 4px;font-weight:700;letter-spacing:-.005em;scroll-margin-top:20px;}
+  .section-sub{color:var(--ink-2);font-size:13.5px;margin:0 0 18px;}
+  section{margin-top:52px;}
+
+  .cheat-wrap{overflow-x:auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);}
+  table.cheat{border-collapse:collapse;width:100%;font-size:13px;min-width:560px;}
+  table.cheat th{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:11px 13px;border-bottom:2px solid var(--ink);background:var(--paper-2);}
+  table.cheat td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.cheat tr:last-child td{border-bottom:none;}
+  table.cheat code{font-size:12px;color:var(--accent-ink);background:var(--accent-soft);padding:.1em .4em;border-radius:4px;white-space:nowrap;}
+
+  /* FLASHCARD */
+  .flash{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:0 0 22px;position:relative;}
+  .flash-num{position:absolute;top:-11px;left:18px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;}
+  .flash h3{font-family:var(--serif);font-size:18.5px;margin:6px 0 14px;font-weight:700;}
+  .flash-file{font-family:var(--mono);font-size:11px;color:var(--ok);background:var(--ok-soft);padding:2px 8px;border-radius:5px;margin-left:8px;}
+
+  .analogy{background:var(--analogy-soft);border:1px solid var(--analogy);border-radius:10px;padding:14px 18px;margin-bottom:14px;}
+  .analogy .tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--analogy);font-weight:700;display:block;margin-bottom:6px;}
+  .analogy p{margin:0;font-size:14.5px;font-style:italic;}
+
+  pre{background:var(--code-bg);color:var(--code-fg);border-radius:9px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12.3px;line-height:1.55;margin:0 0 14px;border:1px solid var(--line-strong);}
+  pre code{background:none;padding:0;color:inherit;}
+  .cm{color:#8a97ab;font-style:italic;}
+  .kw{color:#e08a45;}
+  .an{color:#6fbf9a;}
+  .str{color:#e0c56f;}
+  .err{color:#e0857e;text-decoration:underline wavy;}
+
+  .doubt{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:0 9px 9px 0;padding:12px 16px;margin-bottom:10px;}
+  .doubt .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);font-weight:700;display:block;margin-bottom:4px;}
+  .doubt p{margin:0;font-size:13.5px;}
+
+  .resolve{border-left:3px solid var(--ok);background:var(--ok-soft);border-radius:0 9px 9px 0;padding:12px 16px;margin-bottom:10px;}
+  .resolve .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);font-weight:700;display:block;margin-bottom:4px;}
+  .resolve p{margin:0;font-size:13.5px;}
+
+  .oneliner{border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 9px 9px 0;padding:12px 16px;}
+  .oneliner .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);font-weight:700;display:block;margin-bottom:4px;}
+  .oneliner p{margin:0;font-size:13.5px;font-style:italic;}
+
+  /* file appendix */
+  details.file{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:10px;overflow:hidden;}
+  details.file summary{padding:12px 16px;cursor:pointer;font-size:13.5px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center;font-family:var(--mono);}
+  details.file summary::-webkit-details-marker{display:none;}
+  details.file summary::before{content:"▸";color:var(--accent);transition:transform .15s;flex:none;}
+  details.file[open] summary::before{transform:rotate(90deg);}
+  details.file pre{margin:0;border-radius:0;border:none;border-top:1px solid var(--line-strong);}
+  .filenote{font-family:var(--sans);font-weight:400;color:var(--warn);font-size:12px;margin-left:auto;}
+
+  .repeat-card{background:var(--card);border:1px solid var(--warn);border-radius:10px;padding:16px 20px;margin:12px 0;}
+  .repeat-card h4{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--warn);display:flex;align-items:center;gap:8px;}
+  .repeat-card ul{margin:0;padding-left:18px;}
+  .repeat-card li{font-size:13.5px;margin-bottom:7px;line-height:1.5;}
+  .repeat-card li:last-child{margin-bottom:0;}
+  .repeat-card code{font-size:12px;background:var(--warn-soft);color:var(--warn);padding:.1em .35em;border-radius:4px;}
+
+  details.quiz-item{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:9px;overflow:hidden;}
+  details.quiz-item summary{padding:13px 17px;cursor:pointer;font-size:14px;font-weight:600;list-style:none;display:flex;gap:11px;align-items:baseline;}
+  details.quiz-item summary::-webkit-details-marker{display:none;}
+  details.quiz-item summary::before{content:"▸";color:var(--accent);font-family:var(--mono);transition:transform .15s;flex:none;}
+  details.quiz-item[open] summary::before{transform:rotate(90deg);}
+  details.quiz-item .a{padding:0 17px 15px 42px;font-size:13.5px;color:var(--ink-2);}
+  details.quiz-item .a strong{color:var(--ok);}
+  .qnum{font-family:var(--mono);color:var(--ink-2);font-size:12px;}
+
+  .session-divider{display:flex;align-items:center;gap:14px;margin:60px 0 32px;}
+  .session-divider .line{flex:1;height:1px;background:var(--line-strong);}
+  .session-divider .label{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap;}
+
+  footer{margin-top:60px;padding-top:20px;border-top:2px solid var(--ink);font-family:var(--mono);font-size:11px;color:var(--ink-2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+
+<div class="page">
+
+  <header class="top">
+    <div class="kicker"><span class="dot"></span>Payment Reconciliation Engine · SDE-2 Prep<span class="dot"></span>30-Min-Before-Interview Cram Sheet</div>
+    <h1>Spring Boot Foundations — In Your Own Words</h1>
+    <p class="subtitle">Every concept, the exact analogy that made it click, and <strong>your actual code</strong> sitting right next to it — so seeing it triggers recall instead of re-learning it cold.</p>
+    <div class="meta-row">
+      <span><b>Week 1</b> of 4</span>
+      <span><b>Files:</b> HealthController, GetStatus, Transaction, TransactionDTO, TransactionResponseDTO, TransactionRepository, TransactionController</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <a href="#cheatsheet">Cheat sheet</a>
+    <a href="#f1">1 · IoC &amp; DI</a>
+    <a href="#f2">2 · @Service singleton</a>
+    <a href="#f3">3 · private final</a>
+    <a href="#f4">4 · Constructors</a>
+    <a href="#f5">5 · @Autowired</a>
+    <a href="#f6">6 · JPA vs Hibernate</a>
+    <a href="#f7">7 · No-arg constructor</a>
+    <a href="#f8">8 · Request DTO</a>
+    <a href="#f9">9 · Response DTO</a>
+    <a href="#f10">10 · PathVariable &amp; Optional</a>
+    <a href="#files">Your actual files</a>
+    <a href="#never-repeat">⚠ Never-repeat</a>
+    <a href="#quiz">Rapid quiz</a>
+  </nav>
+
+  <!-- CHEAT SHEET -->
+  <section id="cheatsheet">
+    <h2 class="section-h">30-second cheat sheet</h2>
+    <p class="section-sub">Read this line first. Everything below just re-derives these from your own code.</p>
+    <div class="cheat-wrap">
+      <table class="cheat">
+        <tr><th>Term</th><th>One-line meaning</th></tr>
+        <tr><td><code>@SpringBootApplication</code></td><td>= <code>@SpringBootConfiguration</code> + <code>@EnableAutoConfiguration</code> + <code>@ComponentScan</code></td></tr>
+        <tr><td>IoC / DI</td><td>Spring builds your objects and hands dependencies in — you never write <code>new</code> for a bean</td></tr>
+        <tr><td>Bean scope</td><td>singleton by default — one shared instance for the whole app</td></tr>
+        <tr><td><code>private final</code></td><td>outsiders can't touch it (private) + can't change after construction (final)</td></tr>
+        <tr><td>Constructor</td><td>guarantees an object is fully valid the instant it exists — never half-built</td></tr>
+        <tr><td><code>this.x = x</code></td><td>disambiguates the field from a same-named parameter — shadowing bug without it</td></tr>
+        <tr><td><code>@Autowired</code></td><td>optional with 1 constructor, required to disambiguate with 2+</td></tr>
+        <tr><td>JPA vs Hibernate</td><td>JPA = rulebook/interfaces only. Hibernate = the library that implements it and talks to the DB</td></tr>
+        <tr><td>DTO</td><td>plain class, zero JPA annotations — only fields the caller should send/see</td></tr>
+        <tr><td><code>Optional.get()</code> on empty</td><td><code>NoSuchElementException</code>, surfaces as <code>500</code> unless you explicitly throw a 404</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 1 -->
+  <section id="f1">
+    <div class="flash">
+      <span class="flash-num">1</span>
+      <h3>IoC &amp; Dependency Injection <span class="flash-file">HealthController.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"A restaurant. The building already exists. The waiter (controller) never cooks — they walk to the kitchen and ask the chef (service). Spring hires both at opening time and hands the waiter the chef, already paired, the moment the restaurant opens."</p>
+      </div>
+      <pre><code><span class="an">@RestController</span>
+<span class="kw">public class</span> HealthController {
+    <span class="kw">private final</span> GetStatus GetStatus;         <span class="err">// ⚠ should be camelCase: getStatus</span>
+
+    <span class="kw">public</span> HealthController(GetStatus GetStatus) {   <span class="cm">// Spring calls this FOR you</span>
+        <span class="kw">this</span>.GetStatus = GetStatus;
+    }
+    <span class="an">@GetMapping</span>(<span class="str">"/health"</span>)
+    <span class="kw">public</span> Map&lt;String, String&gt; healthCheck() {
+        <span class="kw">return</span> Map.of(<span class="str">"status"</span>, GetStatus.getStatus());
+    }
+}</code></pre>
+      <div class="oneliner">
+        <span class="tag">🎤 say this</span>
+        <p>"Spring's IoC container builds and owns every bean. Constructor injection means the container resolves the parameter type against its registered beans and passes it in at construction — I never call <code>new</code> for a Spring-managed dependency."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 2 -->
+  <section id="f2">
+    <div class="flash">
+      <span class="flash-num">2</span>
+      <h3>@Service = singleton bean <span class="flash-file">GetStatus.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"One shared office calculator. If it has a memory (M) button — a mutable field — two people pressing M at nearly the same time overwrite each other, and MR gives back the wrong number. But the serial-number sticker on the back, set once at the factory, is safe to read a hundred times by a hundred people — nobody's writing to it."</p>
+      </div>
+      <pre><code><span class="an">@Service</span>
+<span class="kw">public class</span> GetStatus {
+    <span class="kw">public</span> String getStatus() {
+        <span class="kw">return</span> <span class="str">"System status: OK"</span>;
+    }
+}
+<span class="cm">// Spring builds exactly ONE of these at startup.
+// Every controller that asks for it gets the SAME object.</span></code></pre>
+      <div class="doubt">
+        <span class="tag">❓ doubt you had</span>
+        <p>"If two controllers inject the same service, are they separate objects?" — answered "separate," which is backwards.</p>
+      </div>
+      <div class="resolve">
+        <span class="tag">✅ resolution</span>
+        <p>Same object, always (singleton by default). That's exactly why services must stay <strong>stateless</strong> — no mutable instance fields, or concurrent requests race on shared memory.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 3 -->
+  <section id="f3">
+    <div class="flash">
+      <span class="flash-num">3</span>
+      <h3><code>private final</code> <span class="flash-file">HealthController.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"Your bedroom. <code>private</code> = the door has a lock, nobody outside reaches into your drawers directly. <code>final</code> = once you glue a photo into the album, not even you can peel it off and swap it later."</p>
+      </div>
+      <pre><code><span class="kw">private final</span> GetStatus GetStatus;   <span class="cm">// locked (private) + glued (final)</span></code></pre>
+      <div class="oneliner">
+        <span class="tag">🎤 say this</span>
+        <p>"<code>private</code> restricts access to the declaring class. <code>final</code> restricts assignment to exactly once, at construction. Together they guarantee a dependency reference can never be swapped out from anywhere, at any time — the strongest immutability guarantee Java gives a field."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 4 -->
+  <section id="f4">
+    <div class="flash">
+      <span class="flash-num">4</span>
+      <h3>Constructors — why they exist at all <span class="flash-file">Transaction.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that finally landed (after 3 attempts)</span>
+        <p>"Making tea. Nobody hands you a cup with just hot water, then comes back five minutes later to add the leaves while you're already drinking it. Tea is made <em>completely</em>, then handed to you — never half-made. A constructor is that same guarantee for objects: fully valid the instant it exists, or it doesn't exist yet."</p>
+      </div>
+      <pre><code><span class="kw">protected</span> Transaction() {}   <span class="cm">// required for Hibernate's reflection (see card 7)</span>
+
+<span class="kw">public</span> Transaction(String transactionType, String referenceId, Double amount, String status) {
+    <span class="kw">this</span>.transactionType = transactionType;   <span class="cm">// this.field = param</span>
+    <span class="kw">this</span>.referenceId = referenceId;         <span class="cm">// disambiguates field from
+    <span class="kw">this</span>.amount = amount;                   // the same-named parameter —
+    <span class="kw">this</span>.status = status;                   // skip "this." and the field
+}                                                 // silently stays null forever</span></code></pre>
+      <div class="doubt">
+        <span class="tag">❓ doubts you had</span>
+        <p>Explicitly said "I am weak at constructors" — needed the birth-certificate analogy, then a shadowing walkthrough, then labeled-boxes, then finally tea, before it stuck. Also thought constructors were about "coupling" (wrong term — that's a different concept about class interdependence).</p>
+      </div>
+      <div class="resolve">
+        <span class="tag">✅ resolution</span>
+        <p>A constructor's only job: guarantee the object is complete and valid the moment it's created. Nothing to do with "coupling." <code>this.x = x</code> exists purely to point at the field when a parameter shares its name.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 5 -->
+  <section id="f5">
+    <div class="flash">
+      <span class="flash-num">5</span>
+      <h3>@Autowired — needed or not? <span class="flash-file">TransactionController.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"Spring walks up to the waiter at hiring time holding the chef by the hand and says 'here's your chef.' With exactly one constructor, that handshake happens automatically — no note needed. With two constructors, you have to write a sticky note (<code>@Autowired</code>) saying which handshake to use."</p>
+      </div>
+      <pre><code><span class="kw">public</span> TransactionController(TransactionRepository transactionRepository) {
+    <span class="kw">this</span>.transactionRepository = transactionRepository;
+}
+<span class="cm">// only ONE constructor here → @Autowired correctly omitted</span></code></pre>
+      <div class="oneliner">
+        <span class="tag">🎤 say this</span>
+        <p>"Since Spring 4.3, a single-constructor class gets implicit injection — <code>@Autowired</code> is redundant. It becomes mandatory only to disambiguate when a class exposes multiple constructors. Bean resolution itself is always by type; <code>@Qualifier</code>/<code>@Primary</code> break ties between multiple beans of the same type."</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="session-divider"><span class="line"></span><span class="label">JPA &amp; the ingestion API</span><span class="line"></span></div>
+
+  <!-- FLASHCARD 6 -->
+  <section id="f6">
+    <div class="flash">
+      <span class="flash-num">6</span>
+      <h3>JPA vs. Hibernate <span class="flash-file">Transaction.java + TransactionRepository.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"JPA is a rulebook — a committee's instruction manual with no translator inside it. Hibernate is the actual person who read the rulebook and does the translating for real: generates the SQL, opens the connection, executes it. JPA never touches the database; Hibernate does."</p>
+      </div>
+      <pre><code><span class="an">@Entity</span>
+<span class="kw">public class</span> Transaction {
+    <span class="an">@Id</span> <span class="an">@GeneratedValue</span>(strategy = GenerationType.IDENTITY)
+    <span class="kw">private</span> Long transactionId;    <span class="cm">// Long, not long — null signals "unsaved"</span>
+    ...
+}
+
+<span class="kw">public interface</span> TransactionRepository <span class="kw">extends</span> JpaRepository&lt;Transaction, Long&gt; {}
+<span class="cm">// zero method bodies — Spring builds a real implementation at startup</span></code></pre>
+      <div class="doubt">
+        <span class="tag">❓ doubt you had</span>
+        <p>Kept saying "GPA" instead of JPA (voice-to-text), and asked directly: "where does hibernate come into play?"</p>
+      </div>
+      <div class="resolve">
+        <span class="tag">✅ resolution</span>
+        <p>Hibernate enters the instant <code>save()</code> is called — everything before that (your annotations, the repository interface) is pure JPA contract with no working code behind it on its own.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 7 -->
+  <section id="f7">
+    <div class="flash">
+      <span class="flash-num">7</span>
+      <h3>Why the no-arg constructor? <span class="flash-file">Transaction.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"Hibernate reads a DB row (id=7, status='PENDING') but has no object yet. It can't call your normal constructor — it doesn't know the values in advance in a generic way across every entity. So it builds an empty shell first (no-arg constructor, via reflection), then reaches in and sets each field afterward, one at a time."</p>
+      </div>
+      <pre><code><span class="kw">protected</span> Transaction() {}   <span class="cm">// empty shell — Hibernate calls this via reflection,
+                            // then sets fields directly, bypassing your normal ctor</span></code></pre>
+      <div class="oneliner">
+        <span class="tag">🎤 say this</span>
+        <p>"Hibernate instantiates entities via reflection when hydrating query results, which requires a no-arg constructor as a generic entry point — it then populates fields directly rather than calling a parameterized constructor. Without it: <code>org.hibernate.InstantiationException: No default constructor for entity</code>."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 8 -->
+  <section id="f8">
+    <div class="flash">
+      <span class="flash-num">8</span>
+      <h3>Request DTO <span class="flash-file">TransactionDTO.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"A signup form only has boxes for username and password — there's no box to write 'and make me admin.' <code>isAdmin: true</code> sent in the JSON isn't blocked by security — it's just <em>ignored</em>, because the DTO class has nowhere for that value to land."</p>
+      </div>
+      <pre><code><span class="kw">public class</span> TransactionDTO {
+    <span class="kw">private</span> String transactionType;
+    <span class="kw">private</span> String referenceId;
+    <span class="kw">private</span> Double amount;
+    <span class="kw">private</span> String status;   <span class="err">// ⚠ dead field — no getter, never read.
+                          //   TransactionController hardcodes "PENDING"
+                          //   itself and ignores this. Harmless but unused.</span>
+    ...
+}</code></pre>
+      <div class="doubt">
+        <span class="tag">❓ doubt you had</span>
+        <p>Confused DTO's protection with an access-control/permissions system ("available for everyone... admin users only") — it's actually purely structural, nothing to do with who's calling.</p>
+      </div>
+      <div class="resolve">
+        <span class="tag">✅ resolution</span>
+        <p>A DTO's safety comes <strong>entirely</strong> from which fields you chose to declare — not from any built-in security logic. Also first version wrongly had <code>@Entity</code> on this class — DTOs must have <strong>zero</strong> JPA annotations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 9 -->
+  <section id="f9">
+    <div class="flash">
+      <span class="flash-num">9</span>
+      <h3>Response DTO <span class="flash-file">TransactionResponseDTO.java + TransactionController.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy</span>
+        <p>Same idea, facing outward — a receipt only shows what the customer should see, not your internal ledger. Build it from the entity <em>after</em> <code>save()</code>, since the id doesn't exist until Hibernate assigns it.</p>
+      </div>
+      <pre><code>Transaction savedTransaction = transactionRepository.save(transaction);  <span class="cm">// capture the result!</span>
+<span class="kw">return new</span> TransactionResponseDTO(
+    savedTransaction.getTransactionId(),  <span class="cm">// only populated AFTER save()</span>
+    savedTransaction.getTransactionType(),
+    savedTransaction.getReferenceId(),
+    savedTransaction.getAmount(),
+    savedTransaction.getStatus()
+);</code></pre>
+      <div class="doubt">
+        <span class="tag">❓ real mistake, mid-session</span>
+        <p>At one point the <code>.save(transaction)</code> call was deleted entirely while refactoring — the endpoint still returned <code>200</code>, just with a permanently-<code>null</code> id, because nothing was ever persisted.</p>
+      </div>
+      <div class="resolve">
+        <span class="tag">✅ resolution</span>
+        <p>Always capture <code>save()</code>'s return value and build the response DTO from <em>that</em> — never the pre-save object.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLASHCARD 10 -->
+  <section id="f10">
+    <div class="flash">
+      <span class="flash-num">10</span>
+      <h3>@PathVariable + Optional <span class="flash-file">TransactionController.java</span></h3>
+      <div class="analogy">
+        <span class="tag">🧸 the analogy that landed</span>
+        <p>"A locker attendant doesn't just hand you a locker or crash into the wall if it's empty — they check first and tell you either way. <code>Optional</code> is that mandatory check-first step."</p>
+      </div>
+      <pre><code><span class="an">@GetMapping</span>(<span class="str">"/transactions/{id}"</span>)
+<span class="kw">public</span> TransactionResponseDTO getTransaction(<span class="an">@PathVariable</span> Long id) {
+    Optional&lt;Transaction&gt; transaction = transactionRepository.findById(id);
+    <span class="kw">if</span> (transaction.isPresent()) {
+        <span class="kw">return new</span> TransactionResponseDTO(<span class="cm">/* ...fields... */</span>);
+    } <span class="kw">else</span> {
+        <span class="kw">throw new</span> ResponseStatusException(HttpStatus.NOT_FOUND, <span class="str">"Transaction not found"</span>);
+    }
+}</code></pre>
+      <div class="doubt">
+        <span class="tag">❓ doubt you had</span>
+        <p>Guessed a missing record would throw <code>NullPointerException</code> and auto-return 404.</p>
+      </div>
+      <div class="resolve">
+        <span class="tag">✅ resolution</span>
+        <p><code>.get()</code> on empty throws <code>NoSuchElementException</code>. Unhandled, it's a generic <code>500</code> — a <code>404</code> only happens because you explicitly <code>throw ResponseStatusException(NOT_FOUND, ...)</code> yourself, like this code does.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- YOUR ACTUAL FILES -->
+  <section id="files">
+    <h2 class="section-h">Your actual files, full text</h2>
+    <p class="section-sub">Exactly as they sit in the repo right now — skim these last, right before you walk in.</p>
+
+    <details class="file"><summary>HealthController.java <span class="filenote">⚠ field naming: GetStatus GetStatus (should be camelCase)</span></summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.controller;
+
+<span class="kw">import</span> java.util.Map;
+<span class="kw">import</span> org.springframework.web.bind.annotation.GetMapping;
+<span class="kw">import</span> org.springframework.web.bind.annotation.RestController;
+<span class="kw">import</span> com.payments.TransactionRecontilliation.services.GetStatus;
+
+<span class="an">@RestController</span>
+<span class="kw">public class</span> HealthController {
+    <span class="kw">private final</span> GetStatus GetStatus;
+
+    <span class="kw">public</span> HealthController(GetStatus GetStatus) {
+        <span class="kw">this</span>.GetStatus = GetStatus;
+    }
+    <span class="an">@GetMapping</span>(<span class="str">"/health"</span>)
+    <span class="kw">public</span> Map&lt;String, String&gt; healthCheck() {
+        <span class="kw">return</span> Map.of(<span class="str">"status"</span>, GetStatus.getStatus());
+    }
+}</code></pre>
+    </details>
+
+    <details class="file"><summary>GetStatus.java</summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.services;
+
+<span class="kw">import</span> org.springframework.stereotype.Service;
+
+<span class="an">@Service</span>
+<span class="kw">public class</span> GetStatus {
+    <span class="kw">public</span> String getStatus() {
+        <span class="kw">return</span> <span class="str">"System status: OK"</span>;
+    }
+}</code></pre>
+    </details>
+
+    <details class="file"><summary>Transaction.java <span class="filenote">the @Entity</span></summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.models;
+
+<span class="kw">import</span> jakarta.persistence.*;
+
+<span class="an">@Entity</span>
+<span class="kw">public class</span> Transaction {
+    <span class="an">@Id</span>
+    <span class="an">@GeneratedValue</span>(strategy = GenerationType.IDENTITY)
+    <span class="kw">private</span> Long transactionId;
+    <span class="kw">private</span> String transactionType;
+    <span class="kw">private</span> String referenceId;
+    <span class="kw">private</span> Double amount;
+    <span class="kw">private</span> String status;
+
+    <span class="kw">protected</span> Transaction() {}
+
+    <span class="kw">public</span> Transaction(String transactionType, String referenceId, Double amount, String status) {
+        <span class="kw">this</span>.transactionType = transactionType;
+        <span class="kw">this</span>.referenceId = referenceId;
+        <span class="kw">this</span>.amount = amount;
+        <span class="kw">this</span>.status = status;
+    }
+
+    <span class="kw">public</span> Long getTransactionId() { <span class="kw">return</span> transactionId; }
+    <span class="kw">public</span> String getTransactionType() { <span class="kw">return</span> transactionType; }
+    <span class="kw">public void</span> setTransactionType(String transactionType) { <span class="kw">this</span>.transactionType = transactionType; }
+    <span class="kw">public</span> String getReferenceId() { <span class="kw">return</span> referenceId; }
+    <span class="kw">public</span> Double getAmount() { <span class="kw">return</span> amount; }
+    <span class="kw">public</span> String getStatus() { <span class="kw">return</span> status; }
+    <span class="kw">public void</span> setStatus(String status) { <span class="kw">this</span>.status = status; }
+}</code></pre>
+    </details>
+
+    <details class="file"><summary>TransactionDTO.java <span class="filenote">⚠ status field is dead (no getter, unused)</span></summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.models;
+
+<span class="kw">public class</span> TransactionDTO {
+    <span class="kw">private</span> String transactionType;
+    <span class="kw">private</span> String referenceId;
+    <span class="kw">private</span> Double amount;
+    <span class="kw">private</span> String status;
+
+    <span class="kw">public</span> TransactionDTO(String transactionType, String referenceId, Double amount, String status) {
+        <span class="kw">this</span>.transactionType = transactionType;
+        <span class="kw">this</span>.referenceId = referenceId;
+        <span class="kw">this</span>.amount = amount;
+        <span class="kw">this</span>.status = status;
+    }
+    <span class="kw">public</span> String getTransactionType() { <span class="kw">return</span> transactionType; }
+    <span class="kw">public</span> String getReferenceId() { <span class="kw">return</span> referenceId; }
+    <span class="kw">public</span> Double getAmount() { <span class="kw">return</span> amount; }
+}</code></pre>
+    </details>
+
+    <details class="file"><summary>TransactionResponseDTO.java</summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.models;
+
+<span class="kw">public class</span> TransactionResponseDTO {
+    <span class="kw">private</span> Long transactionId;
+    <span class="kw">private</span> String transactionType;
+    <span class="kw">private</span> String referenceId;
+    <span class="kw">private</span> Double amount;
+    <span class="kw">private</span> String status;
+
+    <span class="kw">public</span> TransactionResponseDTO(Long transactionId, String transactionType, String referenceId, Double amount, String status) {
+        <span class="kw">this</span>.transactionId = transactionId;
+        <span class="kw">this</span>.transactionType = transactionType;
+        <span class="kw">this</span>.referenceId = referenceId;
+        <span class="kw">this</span>.amount = amount;
+        <span class="kw">this</span>.status = status;
+    }
+    <span class="kw">public</span> Long getTransactionId() { <span class="kw">return</span> transactionId; }
+    <span class="kw">public</span> String getTransactionType() { <span class="kw">return</span> transactionType; }
+    <span class="kw">public</span> String getReferenceId() { <span class="kw">return</span> referenceId; }
+    <span class="kw">public</span> Double getAmount() { <span class="kw">return</span> amount; }
+    <span class="kw">public</span> String getStatus() { <span class="kw">return</span> status; }
+}</code></pre>
+    </details>
+
+    <details class="file"><summary>TransactionRepository.java</summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.repository;
+
+<span class="kw">import</span> org.springframework.data.jpa.repository.JpaRepository;
+<span class="kw">import</span> com.payments.TransactionRecontilliation.models.Transaction;
+
+<span class="kw">public interface</span> TransactionRepository <span class="kw">extends</span> JpaRepository&lt;Transaction, Long&gt; {}</code></pre>
+    </details>
+
+    <details class="file" open><summary>TransactionController.java <span class="filenote">the full ingestion + lookup API</span></summary>
+<pre><code><span class="kw">package</span> com.payments.TransactionRecontilliation.controller;
+
+<span class="kw">import</span> java.util.Optional;
+<span class="kw">import</span> org.springframework.http.HttpStatus;
+<span class="kw">import</span> org.springframework.web.bind.annotation.*;
+<span class="kw">import</span> org.springframework.web.server.ResponseStatusException;
+<span class="kw">import</span> com.payments.TransactionRecontilliation.models.*;
+<span class="kw">import</span> com.payments.TransactionRecontilliation.repository.TransactionRepository;
+
+<span class="an">@RestController</span>
+<span class="kw">public class</span> TransactionController {
+    <span class="kw">private final</span> TransactionRepository transactionRepository;
+
+    <span class="kw">public</span> TransactionController(TransactionRepository transactionRepository) {
+        <span class="kw">this</span>.transactionRepository = transactionRepository;
+    }
+
+    <span class="an">@PostMapping</span>(<span class="str">"/transactions"</span>)
+    <span class="kw">public</span> TransactionResponseDTO createTransaction(<span class="an">@RequestBody</span> TransactionDTO transactionDTO) {
+        Transaction transaction = <span class="kw">new</span> Transaction(
+            transactionDTO.getTransactionType(),
+            transactionDTO.getReferenceId(),
+            transactionDTO.getAmount(),
+            <span class="str">"PENDING"</span>
+        );
+        Transaction savedTransaction = transactionRepository.save(transaction);
+        <span class="kw">return new</span> TransactionResponseDTO(savedTransaction.getTransactionId(), savedTransaction.getTransactionType(),
+            savedTransaction.getReferenceId(), savedTransaction.getAmount(), savedTransaction.getStatus());
+    }
+
+    <span class="an">@GetMapping</span>(<span class="str">"/transactions/{id}"</span>)
+    <span class="kw">public</span> TransactionResponseDTO getTransaction(<span class="an">@PathVariable</span> Long id) {
+        Optional&lt;Transaction&gt; transaction = transactionRepository.findById(id);
+        <span class="kw">if</span> (transaction.isPresent()) {
+            <span class="kw">return new</span> TransactionResponseDTO(transaction.get().getTransactionId(), transaction.get().getTransactionType(),
+                transaction.get().getReferenceId(), transaction.get().getAmount(), transaction.get().getStatus());
+        } <span class="kw">else</span> {
+            <span class="kw">throw new</span> ResponseStatusException(HttpStatus.NOT_FOUND, <span class="str">"Transaction not found"</span>);
+        }
+    }
+}</code></pre>
+    </details>
+  </section>
+
+  <!-- NEVER REPEAT -->
+  <section id="never-repeat">
+    <h2 class="section-h">⚠ Never-repeat list</h2>
+    <p class="section-sub">Every one of these actually happened. Skim right before an interview.</p>
+
+    <div class="repeat-card">
+      <h4>🔤 Imports &amp; syntax</h4>
+      <ul>
+        <li>Missing semicolon on an <code>import</code> line — blocked compilation entirely.</li>
+        <li>Used a type without importing it — happened repeatedly (<code>Optional</code>, <code>ResponseStatusException</code>, <code>HttpStatus</code>, <code>Transaction</code>, <code>JpaRepository</code>).</li>
+        <li>Autocomplete grabbed the wrong class — Tomcat's <code>org.apache.catalina.connector.Response</code> instead of Spring's <code>HttpStatus</code>.</li>
+      </ul>
+    </div>
+    <div class="repeat-card">
+      <h4>🏷️ Type vs. variable name</h4>
+      <ul>
+        <li><code>TransactionDTO transaction = new TransactionDTO(...)</code> — naming a variable "transaction" doesn't make it a <code>Transaction</code>. Read the declared type, never the name.</li>
+      </ul>
+    </div>
+    <div class="repeat-card">
+      <h4>🗄️ JPA-specific</h4>
+      <ul>
+        <li><code>@Entity</code> mistakenly put on a DTO.</li>
+        <li>Tried manually passing a value for an <code>@GeneratedValue</code> id.</li>
+        <li>Used primitive <code>long</code> instead of wrapper <code>Long</code> for an id field.</li>
+      </ul>
+    </div>
+    <div class="repeat-card">
+      <h4>🕳️ Silent regressions</h4>
+      <ul>
+        <li>Deleted <code>repository.save(...)</code> while refactoring — endpoint still returned <code>200</code>, just with a permanently-null id.</li>
+      </ul>
+    </div>
+    <div class="repeat-card">
+      <h4>📨 Response shape</h4>
+      <ul>
+        <li>Returned raw <code>String</code> from REST endpoints — resurfaced 3 separate times.</li>
+        <li>"Not found" branch returned <code>200</code> with text instead of throwing a <code>404</code>.</li>
+      </ul>
+    </div>
+    <div class="repeat-card">
+      <h4>🔡 Naming</h4>
+      <ul>
+        <li>Lowercase class names (<code>healthController</code>), capitalized packages (<code>Repository</code>), a field capitalized like a class (<code>GetStatus GetStatus</code> — still present in the real file today).</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <h2 class="section-h">Rapid quiz — answer before revealing</h2>
+
+    <details class="quiz-item"><summary><span class="qnum">Q1.</span>&nbsp; Two controllers inject the same @Service. Same object or two? Why does it matter?</summary>
+      <div class="a"><strong>A:</strong> Same object — singleton by default. Mutable fields on it become shared, racy state across concurrent requests.</div></details>
+
+    <details class="quiz-item"><summary><span class="qnum">Q2.</span>&nbsp; What does a constructor guarantee, in one sentence?</summary>
+      <div class="a"><strong>A:</strong> The object is fully and validly initialized the instant it exists — never caught half-built.</div></details>
+
+    <details class="quiz-item"><summary><span class="qnum">Q3.</span>&nbsp; JPA vs Hibernate — precise difference?</summary>
+      <div class="a"><strong>A:</strong> JPA is the spec (annotations/interfaces, no implementation). Hibernate implements it — generates SQL, manages the DB connection.</div></details>
+
+    <details class="quiz-item"><summary><span class="qnum">Q4.</span>&nbsp; Why does @Entity need a no-arg constructor?</summary>
+      <div class="a"><strong>A:</strong> Hibernate builds the object via reflection (no-arg constructor), then sets fields directly from the DB row — it can't call a parameterized constructor generically across arbitrary entities.</div></details>
+
+    <details class="quiz-item"><summary><span class="qnum">Q5.</span>&nbsp; A caller sneaks an extra field into JSON that isn't on your DTO. What happens?</summary>
+      <div class="a"><strong>A:</strong> Silently ignored — no field to bind it to. Not a security mechanism, purely structural.</div></details>
+
+    <details class="quiz-item"><summary><span class="qnum">Q6.</span>&nbsp; findById(id).get() on a missing id — exact exception, and resulting HTTP status if unhandled?</summary>
+      <div class="a"><strong>A:</strong> <code>NoSuchElementException</code>. Unhandled → generic <code>500</code>, not an automatic 404.</div></details>
+
+    <details class="quiz-item"><summary><span class="qnum">Q7.</span>&nbsp; Why build the response DTO from the saved entity, not the pre-save one?</summary>
+      <div class="a"><strong>A:</strong> The id is only assigned by Hibernate during/after <code>save()</code> — using the pre-save object returns a null id.</div></details>
+  </section>
+
+  <footer>
+    <span>Week 1 of 4 · com.payments.TransactionRecontilliation</span>
+    <span>Cram sheet — rebuilt from your actual code + your actual doubts</span>
+  </footer>
+
+</div>
